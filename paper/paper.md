@@ -86,7 +86,7 @@ The problem solved is a constant source, zero initial condition, homogeneous Dir
 Several general-purpose UQ frameworks exist, including *Dakota* [@adams2021dakota], *OpenTURNS* [@baudin2017openturns], *UQLab* [@marelli2014uqlab], *SALib* [@herman2017salib], and *ChaosPy* [@feinberg2015chaospy].
 While powerful, these tools require users to write bespoke glue code, which includes parameter encoders, solver wrappers, and output decoders for each specific solver, which is a significant effort for finite-element tritium transport problems.
 <!-- involving nested *YAML* configurations, *VTX* result files, and subprocess execution. -->
-Each of the specific hydrogen and tritium transport frameworks, alternative codes including *TMAP8* [@simon2025tmap8], *TESSIM-X* [@schmid2012tessim], *SAETTA* [@hattab2025saetta] and *HIIPC* [@sanghiipc], each with different physical scope, model specifics and assumptions, numerical backend, and input formats.
+Each of the specific hydrogen and tritium transport frameworks, and alternative codes including *TMAP8* [@simon2025tmap8], *TESSIM-X* [@schmid2012tessim], *SAETTA* [@hattab2025saetta] and *HIIPC* [@sanghiipc], hast its with different physical scope, model specifics and assumptions, numerical backend, and input formats.
 They would require adapting UQ tools for the specific use case.
 However, the experience of applying generic UQ methods for hydrogen/tritium transport provides a pathway to adopting these methods in the field.
 
@@ -277,7 +277,7 @@ Reference the *github/workflows* directory.] -->
 The package presents a comprehensive set of tests of different types: unit tests, regression tests, tests for scientific logic, and verification cases.
 
 Testing is covered by Continuous Integration (CI) logic implemented using *GitHub* workflows, which trigger test execution on each push to the main and master branches of the repository's origin.
-The tests are executed for three Python versions (3.9, 3.10, 3.11, 3.12).
+The tests are executed for four Python versions (3.9, 3.10, 3.11, 3.12).
 The testing workflow is complemented by code inspection and linting using *Pylint*.
 
 There are 113 unit tests for basic functionality, seven tests for scientific logic, and two regression tests.
@@ -323,7 +323,7 @@ The governing transport equation is:
 where $c_{m}$ is the mobile hydrogen concentration, $D$ the diffusion coefficient, $G_j$ the generation rates for different sources of hydrogen, and $c_{t,i}$, $k_i^\pm$, $n_i$ are trap occupancy, rate constants, and density for trap site $i$.
 
 Here, in \autoref{eq:transport}, we take a single species of hydrogen (tritium), homogeneous BC $C(r=R)=0$, constant tritium generation $G$, constant isotropic diffusion coefficient $D$, and no trapping.
-Diffusion is a function of temperature $T$ via Arrhenius law $D(T) = D_0 \exp( \frac{E_a}{k_B T} )$, where $D_0$ is diffusion coefficient prefactor, $E_a$ is activation energy, $k_B$ is the Boltzmann constant.
+Diffusion is a function of temperature $T$ via Arrhenius law $D(T) = D_0 \exp( - \frac{E_a}{k_B T} )$, where $D_0$ is diffusion coefficient prefactor, $E_a$ is activation energy, $k_B$ is the Boltzmann constant.
 Spherical coordinates are used, hence differential operator in form $\nabla \cdot (D \nabla C) = D ( \frac{\partial^{2} C}{\partial r^{2}} + \frac{2}{r} \frac{\partial C}{\partial r} )$.
 
 
