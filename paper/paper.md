@@ -388,7 +388,7 @@ Furthermore, the work using the package was presented in a contributed talk at t
 Agentic AI tools (GitHub Copilot, including the copilot-swe-agent) were used during the development of *FESTIM-NIUQ*.
 AI assistance was employed to implement additional functionality, automate testing, document, and scaffold the project after the authors developed the initial core software.
 All AI-generated code and documentation were reviewed and validated by the human authors for correctness and scientific accuracy.
-AI tools (Claude Sonet and Opus 4.7) were used to prepare, brainstorm, draft, and review the manuscript text.
+AI tools (Claude Sonnet and Opus 4.7 and 5.5) were used to prepare, brainstorm, draft, and review the manuscript text.
 
 # Acknowledgements
 
